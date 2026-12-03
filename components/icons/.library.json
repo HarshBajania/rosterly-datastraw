@@ -1,0 +1,13 @@
+{
+  "library": "iconoir",
+  "prefix": "iconoir",
+  "source": "iconify",
+  "installedAt": "2026-12-03T17:28:01.775Z",
+  "icons": [
+    "calendar",
+    "calendar-check",
+    "calendar-rotate",
+    "calendar-xmark",
+    "group"
+  ]
+}
