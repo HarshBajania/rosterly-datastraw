@@ -12,3 +12,5 @@ test('impossible staffing is explicit and backups are never double-booked',()=>{
 test('fixed rest overrides Work locks',()=>{const s=seed();s.employees[0].fixedOff=2;let r=generate(s,'2026-12');r.locks[cellKey('e0','2026-12-01')]='work';r=generate(s,'2026-12',r);assert.equal(r.statuses[cellKey('e0','2026-12-01')],'off')});
 test('date handling covers leap years and rejects invalid months',()=>{assert.equal(monthDates('2028-02').length,29);assert.throws(()=>monthDates('2026-13'))});
 test('manual seven-day work streak is blocked',()=>{const s=seed(),r=generate(s,'2026-12');for(const d of monthDates(r.month).slice(0,7))r.statuses[cellKey('e0',d)]='work';assert.ok(validate(s,r).some(i=>i.type==='rest'))});
+
+test('a single uncovered process-day never displays 100 percent',()=>{const s=seed(),r=generate(s,'2026-12');assert.equal(coverage(s,r).percent,100);const first=r.duties[0];r.duties=r.duties.filter(d=>d.date!==first.date||d.ruleId!==first.ruleId);const result=coverage(s,r);assert.ok(result.gaps>0);assert.ok(result.percent<100)});

@@ -13,7 +13,7 @@ const Card = React.forwardRef<
     ref={ref}
     className={cn(
       "rounded-lg border border-border bg-card text-card-foreground",
-      "shadow-[0_0.0625rem_0.125rem_oklch(0.21_0.006_271/0.06)]",
+      
       className
     )}
     {...props}
